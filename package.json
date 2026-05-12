@@ -1,14 +1,13 @@
 {
   "name": "ecc-roteiro-ao-vivo",
   "version": "1.0.0",
-  "description": "11º ECC – Roteiro de Programação ao Vivo",
+  "description": "11º ECC – Roteiro ao Vivo",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js",
-    "dev": "node server.js"
+    "start": "node server.js"
   },
   "dependencies": {
-    "ws": "^8.16.0",
-    "express": "^4.18.2"
+    "express": "^4.18.2",
+    "ws": "^8.16.0"
   }
 }

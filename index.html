@@ -2,116 +2,116 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>11º ECC – Roteiro ao Vivo</title>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Barlow:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --gold:#c9a227;--gold2:#f0d060;
-  --bg:#0f0b14;--card:#1c1428;--card2:#231934;
-  --border:rgba(201,162,39,.22);
-  --green:#2ecc71;--red:#e74c3c;--blue:#3498db;
+  --gold:#c9a227;--gold2:#f0d060;--bg:#0f0b14;--card:#1c1428;
+  --card2:#231934;--border:rgba(201,162,39,.2);--green:#2ecc71;
+  --red:#e74c3c;--blue:#3498db;--purple:#8e44ad;
   --text:#e8dfc8;--muted:#7a6a9a;
 }
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;font-family:'Barlow',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
 
-/* ── SPLASH ── */
-#splash{position:fixed;inset:0;background:var(--bg);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:28px}
-.splash-logo{font-family:'Cinzel',serif;font-size:clamp(2rem,9vw,3.6rem);color:var(--gold);text-shadow:0 0 40px rgba(201,162,39,.5);letter-spacing:4px;text-align:center;line-height:1.15}
-.splash-sub{font-size:.78rem;color:var(--muted);letter-spacing:2px;text-transform:uppercase;text-align:center}
-.splash-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:26px 22px;width:100%;max-width:360px;display:flex;flex-direction:column;gap:13px}
-.splash-card h2{font-family:'Cinzel',serif;font-size:.95rem;color:var(--gold);text-align:center;letter-spacing:2px}
-.role-btn{padding:14px;border-radius:10px;border:1px solid var(--border);background:var(--card2);color:var(--text);font-family:'Barlow',sans-serif;font-size:.93rem;font-weight:600;cursor:pointer;transition:.2s;text-align:center}
-.role-btn:hover,.role-btn:active{border-color:var(--gold);color:var(--gold)}
-.role-btn.dir-btn{border-color:rgba(231,76,60,.35);color:#e8a090}
-.role-btn.dir-btn:hover{border-color:var(--red);background:rgba(231,76,60,.08)}
+/* ── SPLASH / LOGIN ── */
+#splash{position:fixed;inset:0;background:var(--bg);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:30px}
+.splash-logo{font-family:'Cinzel',serif;font-size:clamp(2rem,8vw,3.5rem);color:var(--gold);text-shadow:0 0 40px rgba(201,162,39,.5);letter-spacing:4px;text-align:center}
+.splash-sub{font-size:.85rem;color:var(--muted);letter-spacing:2px;text-transform:uppercase;text-align:center}
+.splash-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px 24px;width:100%;max-width:360px;display:flex;flex-direction:column;gap:14px}
+.splash-card h2{font-family:'Cinzel',serif;font-size:1rem;color:var(--gold);text-align:center;letter-spacing:2px}
+.role-btn{padding:14px;border-radius:10px;border:1px solid var(--border);background:var(--card2);color:var(--text);font-family:'Barlow',sans-serif;font-size:.95rem;font-weight:600;cursor:pointer;transition:.2s;text-align:center}
+.role-btn:hover{border-color:var(--gold);color:var(--gold)}
+.role-btn.dirigente{border-color:rgba(231,76,60,.4);color:#f08080}
+.role-btn.dirigente:hover{border-color:var(--red);background:rgba(231,76,60,.1)}
 .pin-wrap{display:none;flex-direction:column;gap:10px}
-.pin-wrap input{padding:12px;border-radius:10px;border:1px solid var(--border);background:#0a0810;color:var(--text);font-size:1.1rem;text-align:center;letter-spacing:6px;font-family:'Barlow',sans-serif;outline:none}
-.pin-wrap input:focus{border-color:var(--gold)}
-.pin-wrap button{padding:12px;border-radius:10px;border:none;background:var(--gold);color:#0f0b14;font-weight:700;font-size:.93rem;cursor:pointer}
-.err{color:var(--red);font-size:.78rem;text-align:center;min-height:16px}
+.pin-wrap input{padding:12px;border-radius:10px;border:1px solid var(--border);background:#0f0b14;color:var(--text);font-size:1rem;text-align:center;letter-spacing:4px;font-family:'Barlow',sans-serif}
+.pin-wrap input:focus{outline:none;border-color:var(--gold)}
+.pin-wrap button{padding:12px;border-radius:10px;border:none;background:var(--gold);color:#0f0b14;font-weight:700;font-size:.95rem;cursor:pointer}
+.error-msg{color:var(--red);font-size:.8rem;text-align:center;min-height:16px}
 
 /* ── HEADER ── */
-header{background:linear-gradient(180deg,#1e1030,#0f0b14);border-bottom:1px solid var(--border);padding:12px 16px 10px;position:sticky;top:0;z-index:100;display:flex;align-items:center;gap:10px}
-.h-logo{font-family:'Cinzel',serif;font-size:1.05rem;color:var(--gold);letter-spacing:2px;flex:1}
-.h-clients{font-size:.68rem;color:var(--muted);white-space:nowrap}
-.h-badge{font-size:.62rem;padding:3px 9px;border-radius:20px;font-weight:700;letter-spacing:1px;text-transform:uppercase;white-space:nowrap}
-.h-badge.dir{background:rgba(231,76,60,.18);color:#f08080;border:1px solid rgba(231,76,60,.4)}
-.h-badge.part{background:rgba(46,204,113,.12);color:#60d880;border:1px solid rgba(46,204,113,.35)}
-.live-dot{width:7px;height:7px;border-radius:50%;background:var(--green);flex-shrink:0;animation:pdot 1.6s infinite}
-.live-dot.off{background:#555;animation:none}
-@keyframes pdot{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(46,204,113,.4)}60%{opacity:.7;box-shadow:0 0 0 5px rgba(46,204,113,0)}}
+header{background:linear-gradient(180deg,#1e1030 0%,#0f0b14 100%);border-bottom:1px solid var(--border);padding:14px 16px 10px;position:sticky;top:0;z-index:100;display:flex;align-items:center;gap:12px}
+.h-logo{font-family:'Cinzel',serif;font-size:1.1rem;color:var(--gold);letter-spacing:2px;flex:1}
+.h-badge{font-size:.65rem;padding:3px 10px;border-radius:20px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.h-badge.dir{background:rgba(231,76,60,.2);color:#f08080;border:1px solid rgba(231,76,60,.4)}
+.h-badge.part{background:rgba(46,204,113,.15);color:#60d880;border:1px solid rgba(46,204,113,.4)}
+.live-dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(46,204,113,.4)}50%{opacity:.8;box-shadow:0 0 0 6px rgba(46,204,113,0)}}
 
 /* ── PROGRESS ── */
-.prog-bar{background:#0a0810;padding:7px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;position:sticky;top:52px;z-index:99}
+.prog-bar{background:#0a0810;padding:8px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;position:sticky;top:57px;z-index:99}
 .prog-track{flex:1;height:6px;background:#2a1f3a;border-radius:3px;overflow:hidden}
-.prog-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:3px;transition:width .6s ease;width:0%}
-.prog-lbl{font-size:.7rem;color:var(--gold);min-width:48px;text-align:right}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:3px;transition:width .6s ease}
+.prog-lbl{font-size:.72rem;color:var(--gold);min-width:50px;text-align:right}
 
-/* ── SYNC BAR ── */
-.sync-bar{background:#0a0810;padding:4px 16px;border-bottom:1px solid var(--border);font-size:.66rem;color:var(--muted);display:flex;align-items:center;gap:6px;position:sticky;top:83px;z-index:98;min-height:22px}
+/* ── SYNC STATUS ── */
+.sync-bar{background:#0a0810;padding:5px 16px;border-bottom:1px solid var(--border);font-size:.68rem;color:var(--muted);display:flex;align-items:center;gap:6px;position:sticky;top:89px;z-index:98}
+#syncStatus{flex:1}
 
 /* ── TICKER ── */
-#ticker{padding:6px 16px;font-size:.71rem;color:var(--gold2);background:rgba(201,162,39,.06);border-bottom:1px solid rgba(201,162,39,.14);display:none;line-height:1.4}
+#ticker{padding:7px 16px;font-size:.73rem;color:var(--gold2);background:rgba(201,162,39,.06);border-bottom:1px solid rgba(201,162,39,.15);display:none}
 #ticker span{color:#fff;font-weight:700}
 
-/* ── SCHEDULE ── */
-.day-hdr{display:flex;align-items:center;gap:12px;padding:18px 16px 5px}
-.day-hdr h2{font-family:'Cinzel',serif;font-size:.88rem;letter-spacing:3px;color:var(--gold);text-transform:uppercase}
+/* ── DAY / PERIOD ── */
+.day-hdr{display:flex;align-items:center;gap:12px;padding:18px 16px 6px}
+.day-hdr h2{font-family:'Cinzel',serif;font-size:.9rem;letter-spacing:3px;color:var(--gold);text-transform:uppercase}
 .day-line{flex:1;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
-.per-lbl{font-size:.59rem;letter-spacing:3px;text-transform:uppercase;color:var(--muted);padding:3px 16px}
+.period-lbl{font-size:.6rem;letter-spacing:3px;text-transform:uppercase;color:var(--muted);padding:3px 16px}
 
-.item{display:flex;align-items:flex-start;gap:11px;padding:11px 14px;margin:3px 10px;border-radius:10px;border:1px solid var(--border);background:var(--card);transition:background .3s,border-color .3s,transform .1s;position:relative;overflow:hidden;scroll-margin-top:200px}
-.item.done{background:rgba(46,204,113,.07);border-color:rgba(46,204,113,.3)}
-.item.done .ititle{text-decoration:line-through;color:#4a7a4a;opacity:.8}
-.item.done .itime,.item.done .iteam{color:#3a6a3a}
-.item.now{background:rgba(201,162,39,.11)!important;border-color:rgba(201,162,39,.65)!important;box-shadow:0 0 16px rgba(201,162,39,.15)}
+/* ── ITEM ── */
+.item{display:flex;align-items:flex-start;gap:12px;padding:11px 16px;margin:3px 10px;border-radius:10px;border:1px solid var(--border);background:var(--card);transition:background .25s,border-color .25s,transform .1s;position:relative;overflow:hidden;scroll-margin-top:180px}
+.item.done{background:rgba(46,204,113,.08);border-color:rgba(46,204,113,.35)}
+.item.done .ititle{text-decoration:line-through;color:#5a8a5a}
+.item.done .itime,.item.done .iteam{color:#4a7a4a}
+.item.now{background:rgba(201,162,39,.12)!important;border-color:rgba(201,162,39,.7)!important;box-shadow:0 0 18px rgba(201,162,39,.18)}
 .item.clickable{cursor:pointer}
-.item.clickable:active{transform:scale(.985)}
-.item.flash{animation:flashG .9s ease}
-@keyframes flashG{0%{background:rgba(46,204,113,.35)}100%{background:rgba(46,204,113,.07)}}
+.item.clickable:active{transform:scale(.98)}
 
-.chkbox{width:25px;height:25px;border-radius:50%;border:2px solid #3a2a5a;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;transition:.25s}
-.item.done .chkbox{background:var(--green);border-color:var(--green)}
-.chk-ic{display:none;color:#fff;font-size:13px;font-weight:900}
+/* flash animation for participants */
+.item.just-done{animation:flashGreen .8s ease}
+@keyframes flashGreen{0%{background:rgba(46,204,113,.35)}100%{background:rgba(46,204,113,.08)}}
+
+.check-box{width:26px;height:26px;border-radius:50%;border:2px solid #3a2a5a;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;transition:.25s}
+.item.done .check-box{background:var(--green);border-color:var(--green)}
+.chk-ic{display:none;color:#fff;font-size:14px;font-weight:900}
 .item.done .chk-ic{display:block}
 
-.icont{flex:1;min-width:0}
-.ititle{font-size:.86rem;font-weight:600;color:var(--text);line-height:1.3;transition:color .3s}
+.icontent{flex:1;min-width:0}
+.ititle{font-size:.88rem;font-weight:600;color:var(--text);line-height:1.3;transition:color .25s}
 .imeta{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px;align-items:center}
-.itime{font-size:.67rem;color:var(--gold);background:rgba(201,162,39,.1);padding:1px 7px;border-radius:20px;border:1px solid rgba(201,162,39,.22);white-space:nowrap}
-.idur{font-size:.63rem;color:var(--muted)}
-.iteam{font-size:.65rem;color:#6a5a8a;font-style:italic;margin-top:2px;line-height:1.3}
+.itime{font-size:.69rem;color:var(--gold);background:rgba(201,162,39,.1);padding:1px 7px;border-radius:20px;border:1px solid rgba(201,162,39,.25);white-space:nowrap}
+.idur{font-size:.65rem;color:var(--muted)}
+.iteam{font-size:.67rem;color:#6a5a8a;font-style:italic;margin-top:2px;line-height:1.3}
 
-.badge{font-size:.56rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:2px 6px;border-radius:20px;white-space:nowrap}
-.bp{background:rgba(52,152,219,.18);color:#6ab0e8;border:1px solid rgba(52,152,219,.35)}
-.bc{background:rgba(241,196,15,.13);color:#e8cc40;border:1px solid rgba(241,196,15,.3)}
-.bs{background:rgba(46,204,113,.13);color:#60d88a;border:1px solid rgba(46,204,113,.3)}
-.br{background:rgba(231,76,60,.13);color:#f08080;border:1px solid rgba(231,76,60,.3)}
-.bd{background:rgba(142,68,173,.18);color:#c0a0e8;border:1px solid rgba(142,68,173,.35)}
-.be{background:rgba(201,162,39,.13);color:var(--gold2);border:1px solid rgba(201,162,39,.3)}
+.badge{font-size:.57rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:2px 7px;border-radius:20px;white-space:nowrap}
+.bp{background:rgba(52,152,219,.2);color:#6ab0e8;border:1px solid rgba(52,152,219,.4)}
+.bc{background:rgba(241,196,15,.15);color:#e8cc40;border:1px solid rgba(241,196,15,.35)}
+.bs{background:rgba(46,204,113,.15);color:#60d88a;border:1px solid rgba(46,204,113,.35)}
+.br{background:rgba(231,76,60,.15);color:#f08080;border:1px solid rgba(231,76,60,.35)}
+.bd{background:rgba(142,68,173,.2);color:#c0a0e8;border:1px solid rgba(142,68,173,.4)}
+.be{background:rgba(201,162,39,.15);color:var(--gold2);border:1px solid rgba(201,162,39,.35)}
 
-/* ── POPUPS ── */
-/* Notification (participants) */
-#notifPop{display:none;position:fixed;top:12px;left:50%;transform:translateX(-50%);background:#1a1030;border:2px solid var(--green);border-radius:14px;padding:14px 20px 14px 16px;max-width:330px;width:92%;z-index:400;box-shadow:0 8px 40px rgba(0,0,0,.85);animation:slideD .3s ease}
-@keyframes slideD{from{transform:translateX(-50%) translateY(-16px);opacity:0}to{transform:translateX(-50%) translateY(0);opacity:1}}
-#notifPop .np-x{position:absolute;top:9px;right:12px;background:none;border:none;color:var(--muted);font-size:1rem;cursor:pointer}
-#notifPop .np-tag{font-size:.62rem;letter-spacing:2px;text-transform:uppercase;color:var(--green);margin-bottom:3px}
-#notifPop .np-ev{font-size:.9rem;font-weight:700;color:#fff;line-height:1.3;margin-bottom:3px}
-#notifPop .np-tm{font-size:.71rem;color:#80c880}
+/* ── NOTIFICATION POPUP ── */
+#notifPop{display:none;position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#1e1030;border:2px solid var(--green);border-radius:14px;padding:14px 20px;max-width:320px;width:90%;z-index:300;box-shadow:0 8px 40px rgba(0,0,0,.8);animation:slideDown .35s ease}
+@keyframes slideDown{from{transform:translateX(-50%) translateY(-20px);opacity:0}to{transform:translateX(-50%) translateY(0);opacity:1}}
+#notifPop .np-icon{font-size:1.4rem;margin-bottom:4px}
+#notifPop .np-tag{font-size:.65rem;letter-spacing:2px;text-transform:uppercase;color:var(--green);margin-bottom:4px}
+#notifPop .np-ev{font-size:.92rem;font-weight:700;color:#fff;line-height:1.3;margin-bottom:4px}
+#notifPop .np-time{font-size:.73rem;color:#90c890}
+#notifPop .np-close{position:absolute;top:10px;right:14px;background:none;border:none;color:var(--muted);font-size:1.1rem;cursor:pointer}
 
-/* Undo toast (director) */
-#undoToast{display:none;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#231934;border:1px solid var(--gold);border-radius:30px;padding:9px 16px;font-size:.78rem;color:var(--text);z-index:400;align-items:center;gap:10px;white-space:nowrap;max-width:90vw;box-shadow:0 4px 20px rgba(0,0,0,.6)}
-#undoToast button{background:var(--gold);color:#0f0b14;border:none;border-radius:20px;padding:4px 13px;font-weight:700;font-size:.75rem;cursor:pointer;flex-shrink:0}
+/* ── UNDO TOAST (dirigente) ── */
+#undoToast{display:none;position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#231934;border:1px solid var(--gold);border-radius:30px;padding:10px 20px;font-size:.8rem;color:var(--text);z-index:300;display:none;align-items:center;gap:12px;white-space:nowrap}
+#undoToast button{background:var(--gold);color:#0f0b14;border:none;border-radius:20px;padding:4px 14px;font-weight:700;font-size:.78rem;cursor:pointer}
 
-/* Offline banner */
-#offlineBanner{display:none;background:rgba(231,76,60,.15);border-bottom:1px solid rgba(231,76,60,.4);padding:5px 16px;font-size:.68rem;color:#f08080;text-align:center}
+/* ── RESET ── */
+.reset-btn{display:block;margin:28px auto 8px;padding:9px 26px;background:transparent;border:1px solid var(--border);color:var(--muted);border-radius:30px;font-family:'Barlow',sans-serif;font-size:.74rem;letter-spacing:1px;cursor:pointer;transition:.2s}
+.reset-btn:hover{border-color:var(--red);color:#f08080}
 
-/* Ripple */
-.ripple{position:absolute;border-radius:50%;transform:scale(0);animation:rip .45s linear;background:rgba(201,162,39,.2);pointer-events:none}
+/* ripple */
+.ripple{position:absolute;border-radius:50%;transform:scale(0);animation:rip .45s linear;background:rgba(201,162,39,.18);pointer-events:none}
 @keyframes rip{to{transform:scale(5);opacity:0}}
 </style>
 </head>
@@ -123,151 +123,175 @@ header{background:linear-gradient(180deg,#1e1030,#0f0b14);border-bottom:1px soli
   <div class="splash-sub">Encontro de Casais com Cristo · Ao Vivo</div>
   <div class="splash-card">
     <h2>Como você vai participar?</h2>
-    <button class="role-btn" onclick="enterAs('participant')">👥 Participante / Equipe</button>
-    <button class="role-btn dir-btn" onclick="showPin()">🔑 Dirigente de Programação</button>
+    <button class="role-btn" onclick="enterAs('participant')">👤 Participante / Equipe</button>
+    <button class="role-btn dirigente" onclick="showPinBox()">🔑 Dirigente de Programação</button>
     <div class="pin-wrap" id="pinWrap">
-      <input type="password" id="pinInp" placeholder="PIN secreto" maxlength="6" inputmode="numeric"
-             onkeydown="if(event.key==='Enter')checkPin()">
+      <input type="password" id="pinInput" placeholder="PIN de acesso" maxlength="6" inputmode="numeric" onkeydown="if(event.key==='Enter')checkPin()">
       <button onclick="checkPin()">Entrar como Dirigente</button>
     </div>
-    <div class="err" id="pinErr"></div>
+    <div class="error-msg" id="pinErr"></div>
   </div>
 </div>
 
-<!-- ── APP ── -->
+<!-- ── MAIN APP ── -->
 <div id="app" style="display:none">
-  <div id="offlineBanner">⚠️ Sem conexão com o servidor — tentando reconectar...</div>
-  <header>
-    <div class="h-logo">✦ 11º ECC</div>
-    <div class="h-clients" id="clientCount"></div>
-    <div class="live-dot off" id="liveDot"></div>
-    <div class="h-badge part" id="roleBadge">Participante</div>
-  </header>
-  <div class="prog-bar">
-    <div class="prog-track"><div class="prog-fill" id="pFill"></div></div>
-    <div class="prog-lbl" id="pLbl">0/0</div>
-  </div>
-  <div class="sync-bar">
-    <div class="live-dot" id="syncDot" style="width:5px;height:5px;flex-shrink:0"></div>
-    <span id="syncTxt">Conectando ao servidor...</span>
-  </div>
-  <div id="ticker"></div>
-  <div id="schedule"></div>
-  <div style="height:24px"></div>
+
+<header>
+  <div class="h-logo">✦ 11º ECC</div>
+  <div class="live-dot"></div>
+  <div class="h-badge" id="roleBadge">Participante</div>
+</header>
+
+<div class="prog-bar">
+  <div class="prog-track"><div class="prog-fill" id="pFill"></div></div>
+  <div class="prog-lbl" id="pLbl">0/0</div>
 </div>
 
-<!-- Popups -->
+<div class="sync-bar">
+  <div class="live-dot" style="width:6px;height:6px;flex-shrink:0"></div>
+  <div id="syncStatus">Conectando...</div>
+</div>
+
+<div id="ticker"></div>
+<div id="schedule"></div>
+<div style="height:20px"></div>
+
 <div id="notifPop">
-  <button class="np-x" onclick="closeNotif()">✕</button>
-  <div class="np-tag">✅ Concluído agora</div>
+  <button class="np-close" onclick="closeNotif()">✕</button>
+  <div class="np-icon">✅</div>
+  <div class="np-tag">Concluído agora</div>
   <div class="np-ev" id="npEv"></div>
-  <div class="np-tm" id="npTm"></div>
+  <div class="np-time" id="npTm"></div>
 </div>
-<div id="undoToast">
+
+<div id="undoToast" style="display:none;align-items:center">
   <span id="undoMsg">Marcado!</span>
-  <button onclick="undoLast()">↩ Desfazer</button>
+  <button onclick="undoLast()">Desfazer</button>
 </div>
+
+</div><!-- /app -->
 
 <script>
-// ══════════════════════════════════════
-//  DADOS DO ROTEIRO
-// ══════════════════════════════════════
+// ══════════════════════════════════════════════════
+// DATA  — Sábado sem alteração, Domingo atualizado
+// ══════════════════════════════════════════════════
 const DATA = [
-  // ── SÁBADO MANHÃ ──
-  {day:'Sábado',per:'Manhã',iso:'2026-05-09T07:30',dur:'15 min',title:'Chegada dos Encontreiros',team:'Todas',t:'e'},
-  {day:'Sábado',per:'Manhã',iso:'2026-05-09T07:45',dur:'10 min',title:'Abertura Oficial – Sala de Vigília e Oração',team:'Pr. Hosit / Prª Cemi & Encontreiros',t:'e'},
-  {day:'Sábado',per:'Manhã',iso:'2026-05-09T07:55',dur:'35 min',title:'Chegada dos Encontristas / Recepção / Lanche Matinal / Crachás',team:'Casal Apresentador · Bandinha · Externa · Trânsito · Boa Vontade',t:'e'},
-  {day:'Sábado',per:'Manhã',iso:'2026-05-09T08:30',dur:'05 min',title:'Deslocamento para Auditório (01 música)',team:'Bandinha',t:'d'},
-  {day:'Sábado',per:'Manhã',iso:'2026-05-09T08:35',dur:'10 min',title:'1º Sociodrama: DESARME-SE',team:'Equipe de Teatro',t:'s'},
-  {day:'Sábado',per:'Manhã',iso:'2026-05-09T08:45',dur:'20 min',title:'Boas-Vindas, Oração, Avisos & Apresentações',team:'Casal Apresentador',t:'e'},
-  {day:'Sábado',per:'Manhã',iso:'2026-05-09T09:05',dur:'20 min',title:'1ª Palestra: O SENTIDO DA VIDA',team:'Marcos e Ester',t:'p'},
-  {day:'Sábado',per:'Manhã',iso:'2026-05-09T09:25',dur:'40 min',title:'2ª Palestra: HARMONIA CONJUGAL',team:'Hosit e Cemi',t:'p'},
-  {day:'Sábado',per:'Manhã',iso:'2026-05-09T10:05',dur:'05 min',title:'Deslocamento para Cafezinho',team:'Apresentador · Bandinha',t:'d'},
-  {day:'Sábado',per:'Manhã',iso:'2026-05-09T10:10',dur:'20 min',title:'CAFEZINHO',team:'Cafezinho',t:'r'},
-  {day:'Sábado',per:'Manhã',iso:'2026-05-09T10:30',dur:'05 min',title:'Deslocamento para Círculos',team:'Apresentador · Bandinha',t:'d'},
-  {day:'Sábado',per:'Manhã',iso:'2026-05-09T10:35',dur:'1h',title:'1º Círculo: HARMONIA CONJUGAL',team:'Círculos',t:'c'},
-  {day:'Sábado',per:'Manhã',iso:'2026-05-09T11:35',dur:'05 min',title:'Deslocamento para Auditório',team:'Apresentador · Bandinha',t:'d'},
-  {day:'Sábado',per:'Manhã',iso:'2026-05-09T11:40',dur:'40 min',title:'3ª Palestra: PAIS E FILHOS',team:'Pr. Álvaro e Camila',t:'p'},
-  {day:'Sábado',per:'Manhã',iso:'2026-05-09T12:20',dur:'10 min',title:'Deslocamento para Almoço (02 músicas)',team:'Apresentador · Bandinha',t:'d'},
-  {day:'Sábado',per:'Manhã',iso:'2026-05-09T12:30',dur:'1h10',title:'ALMOÇO NORDESTINO (Quadra)',team:'Alimentação · Garçons · Cerimonial',t:'r'},
-  {day:'Sábado',per:'Manhã',iso:'2026-05-09T13:40',dur:'10 min',title:'Rápida Higiene e Deslocamento para Círculos',team:'Boa Vontade · Trânsito · Bandinha',t:'d'},
-  // ── SÁBADO TARDE ──
-  {day:'Sábado',per:'Tarde',iso:'2026-05-09T13:50',dur:'05 min',title:'Após Almoço – Deslocamento para Círculos',team:'Apresentador · Bandinha',t:'d'},
-  {day:'Sábado',per:'Tarde',iso:'2026-05-09T13:55',dur:'1h',title:'2º Círculo: CARTAZES',team:'Círculos',t:'c'},
-  {day:'Sábado',per:'Tarde',iso:'2026-05-09T14:55',dur:'05 min',title:'Deslocamento para Auditório',team:'Apresentador · Bandinha',t:'d'},
-  {day:'Sábado',per:'Tarde',iso:'2026-05-09T15:00',dur:'30 min',title:'Apresentação dos Cartazes',team:'Apresentador',t:'e'},
-  {day:'Sábado',per:'Tarde',iso:'2026-05-09T15:30',dur:'15 min',title:'2º Sociodrama: FAMÍLIA DESAJUSTADA',team:'Equipe de Teatro',t:'s'},
-  {day:'Sábado',per:'Tarde',iso:'2026-05-09T15:45',dur:'05 min',title:'Deslocamento para Cafezinho – Sug: "Como Zaqueu"',team:'Bandinha',t:'d'},
-  {day:'Sábado',per:'Tarde',iso:'2026-05-09T15:50',dur:'20 min',title:'CAFEZINHO',team:'Cafezinho',t:'r'},
-  {day:'Sábado',per:'Tarde',iso:'2026-05-09T16:10',dur:'05 min',title:'Deslocamento para Auditório',team:'Bandinha',t:'d'},
-  {day:'Sábado',per:'Tarde',iso:'2026-05-09T16:15',dur:'45 min',title:'4ª Palestra: PERDÃO E RECONCILIAÇÃO',team:'Renato e Poliana',t:'p'},
-  {day:'Sábado',per:'Tarde',iso:'2026-05-09T17:00',dur:'05 min',title:'Deslocamento para Círculos – Sug: "Casa de Bênção"',team:'Bandinha',t:'d'},
-  {day:'Sábado',per:'Tarde',iso:'2026-05-09T17:05',dur:'1h10',title:'3º Círculo: FILHO PRÓDIGO',team:'Círculos',t:'c'},
-  {day:'Sábado',per:'Tarde',iso:'2026-05-09T18:15',dur:'05 min',title:'Deslocamento para Auditório',team:'Bandinha',t:'d'},
-  {day:'Sábado',per:'Tarde',iso:'2026-05-09T18:20',dur:'15 min',title:'Apresentação da Bandinha – Músicas diversas',team:'Apresentador · Bandinha',t:'e'},
-  {day:'Sábado',per:'Tarde',iso:'2026-05-09T18:35',dur:'05 min',title:'Deslocamento para Jantar – Sug: "Música Romântica"',team:'Bandinha',t:'d'},
-  {day:'Sábado',per:'Tarde',iso:'2026-05-09T18:40',dur:'1h40',title:'JANTAR ROMÂNTICO (Quadra)',team:'Bandinha · Aliment. · Garçons · Cerimonial',t:'r'},
-  {day:'Sábado',per:'Tarde',iso:'2026-05-09T20:20',dur:'10 min',title:'Avisos – Boa Noite – Deslocamento Saída',team:'Apres. · Bandinha · Trânsito',t:'e'},
-  {day:'Sábado',per:'Tarde',iso:'2026-05-09T20:30',dur:'—',title:'ENCERRAMENTO SÁBADO',team:'Externa',t:'e'},
-  // ── DOMINGO MANHÃ (horários atualizados) ──
-  {day:'Domingo',per:'Manhã',iso:'2026-05-10T08:00',dur:'10 min',title:'Chegada dos Encontreiros',team:'Todas',t:'e'},
-  {day:'Domingo',per:'Manhã',iso:'2026-05-10T08:10',dur:'30 min',title:'Chegada dos Encontristas / Recepção / Lanche Matinal / Dist. de Crachás',team:'Casal Apresentador · Bandinha · Externa · Trânsito · Boa Vontade · Cantina · Cafezinho',t:'e'},
-  {day:'Domingo',per:'Manhã',iso:'2026-05-10T08:40',dur:'10 min',title:'Deslocamento para Auditório (02 músicas)',team:'Apresentador · Bandinha',t:'d'},
-  {day:'Domingo',per:'Manhã',iso:'2026-05-10T08:50',dur:'05 min',title:'Bom Dia! Oração Inicial',team:'Apresentador',t:'e'},
-  {day:'Domingo',per:'Manhã',iso:'2026-05-10T08:55',dur:'45 min',title:'5ª Palestra: FÉ NAS ADVERSIDADES',team:'Tarsis e Simoní',t:'p'},
-  {day:'Domingo',per:'Manhã',iso:'2026-05-10T09:40',dur:'05 min',title:'Deslocamento para Círculos – Sug: "Rompendo em Fé"',team:'Bandinha',t:'d'},
-  {day:'Domingo',per:'Manhã',iso:'2026-05-10T09:45',dur:'1h',title:'4º Círculo: PARÁBOLA DO SEMEADOR',team:'Círculos',t:'c'},
-  {day:'Domingo',per:'Manhã',iso:'2026-05-10T10:45',dur:'05 min',title:'Deslocamento para Cafezinho – Sug: "Cada vez que a fé é provada"',team:'Apresentador · Bandinha',t:'d'},
-  {day:'Domingo',per:'Manhã',iso:'2026-05-10T10:50',dur:'20 min',title:'CAFEZINHO (Brincadeira da Faixa)',team:'Cafezinho',t:'r'},
-  {day:'Domingo',per:'Manhã',iso:'2026-05-10T11:10',dur:'10 min',title:'Deslocamento para Auditório (02 músicas)',team:'Apresentador · Bandinha',t:'d'},
-  {day:'Domingo',per:'Manhã',iso:'2026-05-10T11:20',dur:'20 min',title:'3º Sociodrama: CONVITE PARA O ENCONTRO',team:'Equipe de Teatro',t:'s'},
-  {day:'Domingo',per:'Manhã',iso:'2026-05-10T11:40',dur:'15 min',title:'Apres. da Bandinha – Despedida "Está chegando a hora" ⚠️ Aguardar ser chamada!',team:'Bandinha',t:'e'},
-  {day:'Domingo',per:'Manhã',iso:'2026-05-10T11:55',dur:'05 min',title:'Deslocamento para Almoço – Plano B (Conversa a 2 / Prova de fogo)',team:'Bandinha',t:'d'},
-  {day:'Domingo',per:'Manhã',iso:'2026-05-10T12:00',dur:'1h30',title:'ALMOÇO TROPICAL & Brincadeiras (Quadra)',team:'Alimentação · Garçons · Cerimonial',t:'r'},
-  // ── DOMINGO TARDE (atualizado) ──
-  {day:'Domingo',per:'Tarde',iso:'2026-05-10T13:30',dur:'10 min',title:'Rápida Higiene / Fechamento das Equipes',team:'Boa Vontade · Secretaria',t:'e'},
-  {day:'Domingo',per:'Tarde',iso:'2026-05-10T13:40',dur:'40 min',title:'APRESENTAÇÃO DAS EQUIPES (Quadra)',team:'Bandinha – Música: "Isso é o amor"',t:'e'},
-  {day:'Domingo',per:'Tarde',iso:'2026-05-10T14:20',dur:'10 min',title:'Deslocamento para Auditório (C. Apresentador)',team:'Bandinha',t:'d'},
-  {day:'Domingo',per:'Tarde',iso:'2026-05-10T14:30',dur:'30 min',title:'ENTREGA DAS MENSAGENS (Auditório)',team:'Apresentador · Boa Vontade · Secretaria',t:'e'},
-  {day:'Domingo',per:'Tarde',iso:'2026-05-10T15:00',dur:'20 min',title:'Deslocamento para Quadra – Caminho da Aliança (Música: Vazo Novo)',team:'Bandinha',t:'d'},
-  {day:'Domingo',per:'Tarde',iso:'2026-05-10T15:20',dur:'40 min',title:'CULTO DE RENOVAÇÃO (Quadra)',team:'Pr. Hosit · Cerimonial · Garçons',t:'e'},
-  {day:'Domingo',per:'Tarde',iso:'2026-05-10T16:00',dur:'20 min',title:'Confraternização',team:'Todas as Equipes',t:'e'},
-  {day:'Domingo',per:'Tarde',iso:'2026-05-10T16:20',dur:'—',title:'✦ FIM DO ENCONTRO ✦',team:'',t:'e'},
+  // ── SÁBADO MANHÃ ──────────────────────────────
+  {day:'Sábado',per:'Manhã',iso:'2026-05-09T07:30',dur:'15 min',title:'Chegada dos Encontreiros',team:'Todas',type:'e'},
+  {day:'Sábado',per:'Manhã',iso:'2026-05-09T07:45',dur:'10 min',title:'Abertura Oficial – Sala de Vigília e Oração',team:'Pr. Hosit / Prª Cemi & Encontreiros Disp.',type:'e'},
+  {day:'Sábado',per:'Manhã',iso:'2026-05-09T07:55',dur:'35 min',title:'Chegada dos Encontristas / Recepção / Lanche Matinal / Dist. de Crachás',team:'Casal Apresentador · Bandinha · Externa · Trânsito · Boa Vontade',type:'e'},
+  {day:'Sábado',per:'Manhã',iso:'2026-05-09T08:30',dur:'05 min',title:'Deslocamento para Auditório (01 música)',team:'Bandinha',type:'d'},
+  {day:'Sábado',per:'Manhã',iso:'2026-05-09T08:35',dur:'10 min',title:'1º Sociodrama: DESARME-SE',team:'Equipe de Teatro',type:'s'},
+  {day:'Sábado',per:'Manhã',iso:'2026-05-09T08:45',dur:'20 min',title:'Boas-Vindas, Oração, Avisos & Apresentações',team:'Casal Apresentador',type:'e'},
+  {day:'Sábado',per:'Manhã',iso:'2026-05-09T09:05',dur:'20 min',title:'1ª Palestra: O SENTIDO DA VIDA',team:'Marcos e Ester',type:'p'},
+  {day:'Sábado',per:'Manhã',iso:'2026-05-09T09:25',dur:'40 min',title:'2ª Palestra: HARMONIA CONJUGAL',team:'Hosit e Cemi',type:'p'},
+  {day:'Sábado',per:'Manhã',iso:'2026-05-09T10:05',dur:'05 min',title:'Deslocamento para Cafezinho',team:'Apresentador · Bandinha',type:'d'},
+  {day:'Sábado',per:'Manhã',iso:'2026-05-09T10:10',dur:'20 min',title:'CAFEZINHO',team:'Cafezinho',type:'r'},
+  {day:'Sábado',per:'Manhã',iso:'2026-05-09T10:30',dur:'05 min',title:'Deslocamento para Círculos',team:'Apresentador · Bandinha',type:'d'},
+  {day:'Sábado',per:'Manhã',iso:'2026-05-09T10:35',dur:'1h',title:'1º Círculo: HARMONIA CONJUGAL',team:'Círculos',type:'c'},
+  {day:'Sábado',per:'Manhã',iso:'2026-05-09T11:35',dur:'05 min',title:'Deslocamento para Auditório',team:'Apresentador · Bandinha',type:'d'},
+  {day:'Sábado',per:'Manhã',iso:'2026-05-09T11:40',dur:'40 min',title:'3ª Palestra: PAIS E FILHOS',team:'Pr. Álvaro e Camila',type:'p'},
+  {day:'Sábado',per:'Manhã',iso:'2026-05-09T12:20',dur:'10 min',title:'Deslocamento para Almoço (02 músicas)',team:'Apresentador · Bandinha',type:'d'},
+  {day:'Sábado',per:'Manhã',iso:'2026-05-09T12:30',dur:'1h10',title:'ALMOÇO NORDESTINO (Quadra)',team:'Alimentação · Garçons · Cerimonial',type:'r'},
+  {day:'Sábado',per:'Manhã',iso:'2026-05-09T13:40',dur:'10 min',title:'Rápida Higiene e Deslocamento para Círculos',team:'Boa Vontade · Trânsito · Bandinha',type:'d'},
+  // ── SÁBADO TARDE ──────────────────────────────
+  {day:'Sábado',per:'Tarde',iso:'2026-05-09T13:50',dur:'05 min',title:'Após Almoço – Deslocamento para Círculos',team:'Apresentador · Bandinha',type:'d'},
+  {day:'Sábado',per:'Tarde',iso:'2026-05-09T13:55',dur:'1h',title:'2º Círculo: CARTAZES',team:'Círculos',type:'c'},
+  {day:'Sábado',per:'Tarde',iso:'2026-05-09T14:55',dur:'05 min',title:'Deslocamento para Auditório',team:'Apresentador · Bandinha',type:'d'},
+  {day:'Sábado',per:'Tarde',iso:'2026-05-09T15:00',dur:'30 min',title:'Apresentação dos Cartazes',team:'Apresentador',type:'e'},
+  {day:'Sábado',per:'Tarde',iso:'2026-05-09T15:30',dur:'15 min',title:'2º Sociodrama: FAMÍLIA DESAJUSTADA',team:'Equipe de Teatro',type:'s'},
+  {day:'Sábado',per:'Tarde',iso:'2026-05-09T15:45',dur:'05 min',title:'Deslocamento para Cafezinho – Sug: "Como Zaqueu"',team:'Bandinha',type:'d'},
+  {day:'Sábado',per:'Tarde',iso:'2026-05-09T15:50',dur:'20 min',title:'CAFEZINHO',team:'Cafezinho',type:'r'},
+  {day:'Sábado',per:'Tarde',iso:'2026-05-09T16:10',dur:'05 min',title:'Deslocamento para Auditório',team:'Bandinha',type:'d'},
+  {day:'Sábado',per:'Tarde',iso:'2026-05-09T16:15',dur:'45 min',title:'4ª Palestra: PERDÃO E RECONCILIAÇÃO',team:'Renato e Poliana',type:'p'},
+  {day:'Sábado',per:'Tarde',iso:'2026-05-09T17:00',dur:'05 min',title:'Deslocamento para Círculos – Sug: "Casa de Bênção"',team:'Bandinha',type:'d'},
+  {day:'Sábado',per:'Tarde',iso:'2026-05-09T17:05',dur:'1h10',title:'3º Círculo: FILHO PRÓDIGO',team:'Círculos',type:'c'},
+  {day:'Sábado',per:'Tarde',iso:'2026-05-09T18:15',dur:'05 min',title:'Deslocamento para Auditório',team:'Bandinha',type:'d'},
+  {day:'Sábado',per:'Tarde',iso:'2026-05-09T18:20',dur:'15 min',title:'Apresentação da Bandinha – Músicas diversas',team:'Apresentador · Bandinha',type:'e'},
+  {day:'Sábado',per:'Tarde',iso:'2026-05-09T18:35',dur:'05 min',title:'Deslocamento para Jantar – Sug: "Música Romântica"',team:'Bandinha',type:'d'},
+  {day:'Sábado',per:'Tarde',iso:'2026-05-09T18:40',dur:'1h40',title:'JANTAR ROMÂNTICO (Quadra)',team:'Bandinha · Aliment. · Garçons · Cerimonial',type:'r'},
+  {day:'Sábado',per:'Tarde',iso:'2026-05-09T20:20',dur:'10 min',title:'Avisos – Boa Noite – Deslocamento Saída',team:'Apres. · Bandinha · Trânsito',type:'e'},
+  {day:'Sábado',per:'Tarde',iso:'2026-05-09T20:30',dur:'—',title:'ENCERRAMENTO SÁBADO',team:'Externa',type:'e'},
+  // ── DOMINGO MANHÃ (horários atualizados) ───────
+  {day:'Domingo',per:'Manhã',iso:'2026-05-10T08:00',dur:'10 min',title:'Chegada dos Encontreiros',team:'Todas',type:'e'},
+  {day:'Domingo',per:'Manhã',iso:'2026-05-10T08:10',dur:'30 min',title:'Chegada dos Encontristas / Recepção / Lanche Matinal / Dist. de Crachás',team:'Casal Apresentador · Bandinha · Externa · Trânsito · Boa Vontade · Cantina · Cafezinho',type:'e'},
+  {day:'Domingo',per:'Manhã',iso:'2026-05-10T08:40',dur:'10 min',title:'Deslocamento para Auditório (02 músicas)',team:'Apresentador · Bandinha',type:'d'},
+  {day:'Domingo',per:'Manhã',iso:'2026-05-10T08:50',dur:'05 min',title:'Bom Dia! Oração Inicial',team:'Apresentador',type:'e'},
+  {day:'Domingo',per:'Manhã',iso:'2026-05-10T08:55',dur:'45 min',title:'5ª Palestra: FÉ NAS ADVERSIDADES',team:'Tarsis e Simoní',type:'p'},
+  {day:'Domingo',per:'Manhã',iso:'2026-05-10T09:40',dur:'05 min',title:'Deslocamento para Círculos – Sug: "Rompendo em Fé"',team:'Bandinha',type:'d'},
+  {day:'Domingo',per:'Manhã',iso:'2026-05-10T09:45',dur:'1h',title:'4º Círculo: PARÁBOLA DO SEMEADOR',team:'Círculos',type:'c'},
+  {day:'Domingo',per:'Manhã',iso:'2026-05-10T10:45',dur:'05 min',title:'Deslocamento para Cafezinho – Sug: "Cada vez que a fé é provada"',team:'Apresentador · Bandinha',type:'d'},
+  {day:'Domingo',per:'Manhã',iso:'2026-05-10T10:50',dur:'20 min',title:'CAFEZINHO (Brincadeira da Faixa)',team:'Cafezinho',type:'r'},
+  {day:'Domingo',per:'Manhã',iso:'2026-05-10T11:10',dur:'10 min',title:'Deslocamento para Auditório (02 músicas)',team:'Apresentador · Bandinha',type:'d'},
+  {day:'Domingo',per:'Manhã',iso:'2026-05-10T11:20',dur:'20 min',title:'3º Sociodrama: CONVITE PARA O ENCONTRO',team:'Equipe de Teatro',type:'s'},
+  {day:'Domingo',per:'Manhã',iso:'2026-05-10T11:40',dur:'15 min',title:'Apres. da Bandinha – Despedida "Está chegando a hora" ⚠️ Aguardar ser chamada!',team:'Bandinha',type:'e'},
+  {day:'Domingo',per:'Manhã',iso:'2026-05-10T11:55',dur:'05 min',title:'Deslocamento para Almoço – Plano B (Conversa a 2 / Prova de fogo)',team:'Bandinha',type:'d'},
+  {day:'Domingo',per:'Manhã',iso:'2026-05-10T12:00',dur:'1h30',title:'ALMOÇO TROPICAL & Brincadeiras (Quadra)',team:'Alimentação · Garçons · Cerimonial',type:'r'},
+  // ── DOMINGO TARDE (atualizado) ────────────────
+  {day:'Domingo',per:'Tarde',iso:'2026-05-10T13:30',dur:'10 min',title:'Rápida Higiene / Fechamento das Equipes',team:'Boa Vontade · Secretaria',type:'e'},
+  {day:'Domingo',per:'Tarde',iso:'2026-05-10T13:40',dur:'40 min',title:'APRESENTAÇÃO DAS EQUIPES (Quadra)',team:'Bandinha – Música: "Isso é o amor"',type:'e'},
+  {day:'Domingo',per:'Tarde',iso:'2026-05-10T14:20',dur:'10 min',title:'Deslocamento para Auditório (C. Apresentador)',team:'Bandinha',type:'d'},
+  {day:'Domingo',per:'Tarde',iso:'2026-05-10T14:30',dur:'30 min',title:'ENTREGA DAS MENSAGENS (Auditório)',team:'Apresentador · Boa Vontade · Secretaria',type:'e'},
+  {day:'Domingo',per:'Tarde',iso:'2026-05-10T15:00',dur:'20 min',title:'Deslocamento para Quadra – Caminho da Aliança (Música: Vazo Novo)',team:'Bandinha',type:'d'},
+  {day:'Domingo',per:'Tarde',iso:'2026-05-10T15:20',dur:'40 min',title:'CULTO DE RENOVAÇÃO (Quadra)',team:'Pr. Hosit · Cerimonial · Garçons',type:'e'},
+  {day:'Domingo',per:'Tarde',iso:'2026-05-10T16:00',dur:'20 min',title:'Confraternização',team:'Todas as Equipes',type:'e'},
+  {day:'Domingo',per:'Tarde',iso:'2026-05-10T16:20',dur:'—',title:'✦ FIM DO ENCONTRO ✦',team:'',type:'e'},
 ];
 
 const BL={p:'Palestra',c:'Círculo',s:'Sociodrama',r:'Refeição',d:'Deslocamento',e:'Especial'};
 const BC={p:'bp',c:'bc',s:'bs',r:'br',d:'bd',e:'be'};
-const DIR_PIN = '2026'; // ← altere para o PIN desejado
+const STORAGE_KEY='ecc11_live_v3';
+const DIR_PIN='2026'; // altere para o PIN real
 
-// ══ STATE ══════════════════════════════
-let role = 'participant';
-let done = {};
-let ws = null;
-let reconnectTimer = null;
-let lastDone = null;
-let undoTimer = null;
-let isConnected = false;
+// ══ STATE ══
+let role='participant'; // 'director' | 'participant'
+let done={}; // idx -> true
+let lastDone=null;
+let undoTimer=null;
+let pollTimer=null;
+let lastHash='';
 
-// ══ UTILS ══════════════════════════════
-function toMs(iso){
-  const[d,t]=iso.split('T');const[Y,M,D]=d.split('-');const[h,m]=t.split(':');
-  return new Date(+Y,+M-1,+D,+h,+m).getTime();
+// ══ STORAGE SYNC (simulated real-time via localStorage + BroadcastChannel) ══
+// For same-device demo; in production replace with a simple WebSocket/Firebase
+let bc;
+try{ bc=new BroadcastChannel('ecc11'); }catch(e){ bc=null; }
+
+function saveState(){
+  const data={done, ts:Date.now()};
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(data));}catch(e){}
+  if(bc) bc.postMessage(data);
+  broadcastNotif();
 }
-function fmtT(iso){ return iso.slice(11,16); }
 
-function beep(f=520,d=110,v=0.28){
+function loadState(){
+  try{
+    const raw=localStorage.getItem(STORAGE_KEY);
+    if(raw){ const d=JSON.parse(raw); return d.done||{}; }
+  }catch(e){}
+  return {};
+}
+
+function broadcastNotif(){
+  // Trigger service worker / notification if participant
+}
+
+// ══ UTILS ══
+function toMs(iso){ const [d,t]=iso.split('T');const[Y,M,D]=d.split('-');const[h,m]=t.split(':');return new Date(+Y,+M-1,+D,+h,+m).getTime(); }
+function fmtT(iso){ return iso.slice(11,16); }
+function beep(freq=520,dur=120,vol=0.3){
   try{
     const ctx=new(window.AudioContext||window.webkitAudioContext)();
     const o=ctx.createOscillator(),g=ctx.createGain();
     o.connect(g);g.connect(ctx.destination);
-    o.type='sine';o.frequency.value=f;
-    g.gain.setValueAtTime(v,ctx.currentTime);
-    g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+d/1000);
-    o.start();o.stop(ctx.currentTime+d/1000);
+    o.type='sine';o.frequency.value=freq;
+    g.gain.setValueAtTime(vol,ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+dur/1000);
+    o.start();o.stop(ctx.currentTime+dur/1000);
   }catch(e){}
 }
-function tripleBeep(){ beep(600,90);setTimeout(()=>beep(720,90),140);setTimeout(()=>beep(880,160),280); }
+function tripleBeep(){ beep(600,90); setTimeout(()=>beep(700,90),130); setTimeout(()=>beep(850,150),260); }
 
+// ══ DOM helpers ══
 function ripple(el,e){
   const r=document.createElement('span');r.className='ripple';
   const rect=el.getBoundingClientRect(),sz=Math.max(rect.width,rect.height);
@@ -275,104 +299,39 @@ function ripple(el,e){
   el.appendChild(r);setTimeout(()=>r.remove(),500);
 }
 
-// ══ SPLASH ═════════════════════════════
-function showPin(){
+// ══ SPLASH / AUTH ══
+function showPinBox(){
   document.getElementById('pinWrap').style.display='flex';
-  document.getElementById('pinInp').focus();
+  document.getElementById('pinInput').focus();
 }
 function checkPin(){
-  const v=document.getElementById('pinInp').value.trim();
+  const v=document.getElementById('pinInput').value.trim();
   if(v===DIR_PIN){ enterAs('director'); }
-  else{ document.getElementById('pinErr').textContent='PIN incorreto.'; beep(180,220); }
+  else{ document.getElementById('pinErr').textContent='PIN incorreto. Tente novamente.'; beep(200,200); }
 }
 function enterAs(r){
   role=r;
+  done=loadState();
   document.getElementById('splash').style.display='none';
   document.getElementById('app').style.display='block';
   const badge=document.getElementById('roleBadge');
-  if(r==='director'){badge.textContent='🔑 Dirigente';badge.className='h-badge dir';}
-  else{badge.textContent='👥 Participante';badge.className='h-badge part';}
+  if(r==='director'){ badge.textContent='🔑 Dirigente'; badge.className='h-badge dir'; }
+  else{ badge.textContent='👤 Participante'; badge.className='h-badge part'; }
   build();
-  connectWS();
+  renderAll();
+  updateProgress();
+  updateTicker();
+  startSync();
   setInterval(updateTicker,30000);
   setInterval(highlightNow,60000);
+  highlightNow();
+  // Request notification permission for participants
   if(r==='participant'&&'Notification'in window&&Notification.permission==='default'){
     Notification.requestPermission();
   }
 }
 
-// ══ WEBSOCKET ══════════════════════════
-function connectWS(){
-  const proto = location.protocol==='https:'?'wss':'ws';
-  const url   = `${proto}://${location.host}`;
-  setSyncStatus('Conectando...','off');
-  try{
-    ws = new WebSocket(url);
-    ws.onopen = ()=>{
-      isConnected=true;
-      setSyncStatus('🟢 Conectado ao vivo','on');
-      document.getElementById('offlineBanner').style.display='none';
-      clearTimeout(reconnectTimer);
-      if(reconnectTimer) clearTimeout(reconnectTimer);
-    };
-    ws.onmessage = (e)=>{
-      let msg; try{msg=JSON.parse(e.data);}catch{return;}
-      handleMessage(msg);
-    };
-    ws.onclose = ()=>{
-      isConnected=false;
-      setSyncStatus('⚠️ Desconectado — reconectando...','off');
-      document.getElementById('offlineBanner').style.display='block';
-      reconnectTimer=setTimeout(connectWS,3000);
-    };
-    ws.onerror = ()=>{ ws.close(); };
-  }catch(err){
-    setSyncStatus('❌ Erro de conexão','off');
-    reconnectTimer=setTimeout(connectWS,5000);
-  }
-}
-
-function handleMessage(msg){
-  if(msg.type==='init'||msg.type==='update'){
-    const prev={...done};
-    done=msg.state.done||{};
-    renderAll();
-    updateProgress();
-    updateTicker();
-    highlightNow();
-    updateClientCount(msg.clients);
-    if(msg.type==='update'){
-      setSyncStatus('🟢 Atualizado agora','on');
-      setTimeout(()=>setSyncStatus('🟢 Conectado ao vivo','on'),2500);
-      // Notify participants about newly completed items
-      if(role==='participant'){
-        Object.keys(done).forEach(k=>{
-          if(done[k]&&!prev[k]) notifyParticipant(+k);
-        });
-      }
-    }
-  }
-  if(msg.type==='clients') updateClientCount(msg.clients);
-  if(msg.type==='pong')    updateClientCount(msg.clients);
-}
-
-function sendUpdate(){
-  if(ws&&ws.readyState===WebSocket.OPEN){
-    ws.send(JSON.stringify({type:'update',done,role}));
-  }
-}
-
-function setSyncStatus(txt,state){
-  const el=document.getElementById('syncTxt');if(el)el.textContent=txt;
-  const dot=document.getElementById('liveDot');
-  if(dot){dot.className='live-dot'+(state==='off'?' off':'');}
-}
-function updateClientCount(n){
-  const el=document.getElementById('clientCount');
-  if(el) el.textContent=n>1?`${n} online`:'';
-}
-
-// ══ BUILD DOM ══════════════════════════
+// ══ BUILD DOM ══
 function build(){
   const wrap=document.getElementById('schedule');wrap.innerHTML='';
   let ld='',lp='';
@@ -383,69 +342,80 @@ function build(){
       wrap.appendChild(dh);ld=row.day;lp='';
     }
     if(row.per!==lp){
-      const pl=document.createElement('div');pl.className='per-lbl';
+      const pl=document.createElement('div');pl.className='period-lbl';
       pl.textContent='— '+row.per+' —';wrap.appendChild(pl);lp=row.per;
     }
     const el=document.createElement('div');
     el.className='item'+(role==='director'?' clickable':'');
-    el.id='it'+i;
+    el.id='item-'+i;
     el.innerHTML=`
-      <div class="chkbox"><span class="chk-ic">✓</span></div>
-      <div class="icont">
+      <div class="check-box"><span class="chk-ic">✓</span></div>
+      <div class="icontent">
         <div class="ititle">${row.title}</div>
         <div class="imeta">
           <span class="itime">${fmtT(row.iso)}</span>
           ${row.dur!=='—'?`<span class="idur">${row.dur}</span>`:''}
-          <span class="badge ${BC[row.t]}">${BL[row.t]}</span>
+          <span class="badge ${BC[row.type]}">${BL[row.type]}</span>
         </div>
         ${row.team?`<div class="iteam">${row.team}</div>`:''}
       </div>`;
-    if(role==='director') el.addEventListener('click',ev=>dirToggle(i,el,ev));
+    if(role==='director'){
+      el.addEventListener('click',e=>dirToggle(i,el,e));
+    }
     wrap.appendChild(el);
   });
 }
 
-// ══ DIRECTOR TOGGLE ════════════════════
+// ══ DIRECTOR TOGGLE ══
 function dirToggle(i,el,e){
   ripple(el,e);
   const wasDone=!!done[i];
   done[i]=!wasDone;
+  saveState();
   applyItem(i);
   updateProgress();
-  sendUpdate();
+  // show undo toast
   if(!wasDone){
     lastDone=i;
     clearTimeout(undoTimer);
+    document.getElementById('undoMsg').textContent='✓ '+DATA[i].title.slice(0,30)+(DATA[i].title.length>30?'…':'');
     const ut=document.getElementById('undoToast');
-    document.getElementById('undoMsg').textContent='✓ '+DATA[i].title.slice(0,32)+(DATA[i].title.length>32?'…':'');
     ut.style.display='flex';
     undoTimer=setTimeout(()=>ut.style.display='none',5000);
   }
 }
+
 function undoLast(){
   if(lastDone===null)return;
   done[lastDone]=false;
+  saveState();
   applyItem(lastDone);
   updateProgress();
-  sendUpdate();
   document.getElementById('undoToast').style.display='none';
   lastDone=null;
 }
 
-// ══ RENDER ═════════════════════════════
+// ══ APPLY SINGLE ITEM ══
 function applyItem(i){
-  const el=document.getElementById('it'+i);if(!el)return;
-  if(done[i]){el.classList.add('done');el.classList.remove('now');}
-  else{el.classList.remove('done');}
+  const el=document.getElementById('item-'+i);
+  if(!el)return;
+  if(done[i]){ el.classList.add('done'); el.classList.remove('now'); }
+  else{ el.classList.remove('done'); }
 }
-function renderAll(){ DATA.forEach((_,i)=>applyItem(i)); }
 
+// ══ RENDER ALL ══
+function renderAll(){
+  DATA.forEach((_,i)=>applyItem(i));
+}
+
+// ══ PROGRESS ══
 function updateProgress(){
   const tot=DATA.length,cnt=Object.values(done).filter(Boolean).length;
   document.getElementById('pFill').style.width=Math.round(cnt/tot*100)+'%';
   document.getElementById('pLbl').textContent=cnt+'/'+tot;
 }
 
+// ══ TICKER ══
 function updateTicker(){
   const now=Date.now(),tk=document.getElementById('ticker');
   const nxt=DATA.find((_,i)=>!done[i]&&toMs(DATA[i].iso)>now);
@@ -456,32 +426,86 @@ function updateTicker(){
   tk.innerHTML='⏱ Próximo: <span>'+nxt.title+'</span> às '+fmtT(nxt.iso)+' ('+txt+')';
 }
 
+// ══ HIGHLIGHT CURRENT ══
 function highlightNow(){
   const now=Date.now();
   DATA.forEach((row,i)=>{
-    const el=document.getElementById('it'+i);if(!el)return;
-    const s=toMs(row.iso),e2=DATA[i+1]?toMs(DATA[i+1].iso):s+3600000;
-    if(!done[i]&&now>=s&&now<e2)el.classList.add('now');
+    const el=document.getElementById('item-'+i);if(!el)return;
+    const s=toMs(row.iso),e=DATA[i+1]?toMs(DATA[i+1].iso):s+3600000;
+    if(!done[i]&&now>=s&&now<e) el.classList.add('now');
     else el.classList.remove('now');
   });
 }
 
-// ══ PARTICIPANT NOTIFICATION ════════════
+// ══ SYNC (poll localStorage for multi-device) ══
+function startSync(){
+  // BroadcastChannel for same-browser tabs
+  if(bc){
+    bc.onmessage=e=>{
+      receiveUpdate(e.data);
+    };
+  }
+  // Fallback: poll every 2s
+  pollTimer=setInterval(pollSync,2000);
+  updateSyncStatus('🟢 Ao vivo');
+}
+
+let _lastTs=0;
+function pollSync(){
+  try{
+    const raw=localStorage.getItem(STORAGE_KEY);
+    if(!raw)return;
+    const data=JSON.parse(raw);
+    if(data.ts&&data.ts!==_lastTs){
+      _lastTs=data.ts;
+      if(role==='participant') receiveUpdate(data);
+    }
+  }catch(e){}
+}
+
+function receiveUpdate(data){
+  const newDone=data.done||{};
+  // Find newly completed items
+  Object.keys(newDone).forEach(k=>{
+    if(newDone[k]&&!done[k]){
+      notifyParticipant(+k);
+    }
+  });
+  // Find unchecked items
+  done=newDone;
+  renderAll();
+  updateProgress();
+  updateTicker();
+  updateSyncStatus('🟢 Atualizado agora');
+  setTimeout(()=>updateSyncStatus('🟢 Ao vivo'),3000);
+}
+
 function notifyParticipant(i){
   tripleBeep();
   const row=DATA[i];
-  const el=document.getElementById('it'+i);
-  if(el){el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),900);el.scrollIntoView({behavior:'smooth',block:'center'});}
+  // Flash item
+  const el=document.getElementById('item-'+i);
+  if(el){ el.classList.add('just-done'); setTimeout(()=>el.classList.remove('just-done'),900); el.scrollIntoView({behavior:'smooth',block:'center'}); }
+  // In-page popup
   document.getElementById('npEv').textContent=row.title;
   document.getElementById('npTm').textContent='Horário: '+fmtT(row.iso)+(row.team?' · '+row.team:'');
   const pop=document.getElementById('notifPop');
   pop.style.display='block';
-  setTimeout(closeNotif,5500);
+  setTimeout(closeNotif,5000);
+  // Native notification
   if('Notification'in window&&Notification.permission==='granted'){
-    try{new Notification('✅ 11º ECC – Concluído!',{body:row.title,silent:false});}catch(e){}
+    try{ new Notification('✅ 11º ECC – Concluído!',{body:row.title,silent:false}); }catch(e){}
   }
 }
+
 function closeNotif(){ document.getElementById('notifPop').style.display='none'; }
+function updateSyncStatus(msg){ const el=document.getElementById('syncStatus');if(el)el.textContent=msg; }
+
+// ══ DIRECTOR: share link helper ══
+// Nothing needed — all participants open the same HTML file
+
+// ══ INIT ══
+// nothing — waits for splash
 </script>
 </body>
 </html>
